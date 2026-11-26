@@ -1,0 +1,4 @@
+# Optional MLOps tools (installed separately so the core project stays light)
+dvc>=3.0            # data + model versioning
+evidently>=0.4      # HTML data-drift report on the Monitoring page
+# great-expectations>=1.0   # optional: heavier alternative to the built-in src/data.py checks

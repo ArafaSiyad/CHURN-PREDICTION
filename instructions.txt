@@ -1,0 +1,45 @@
+What to do first
+
+Unzip, create a virtual environment, and run pip install -r requirements-dev.txtc.
+Put WA_Fn-UseC_-Telco-Customer-Churn.csv in data/.
+Run python -m src.train three times with different --n-estimators and --max-depth values, then open mlflow ui --backend-store-uri sqlite:///mlflow.db to compare them.
+Start the backend with uvicorn api.main:app --port 8000.
+In a second terminal, set API_URL=http://localhost:8000 and run streamlit run app/streamlit_app.py.
+Run python -m src.simulate --n 100, then again with --drift, and watch the Monitoring page report drift.
+
+
+
+STEPS
+.\venv\Scripts\Activate.ps1
+
+uvicorn api.main:app --reload --port 8000
+
+$env:API_URL = "http://localhost:8000"
+streamlit run app/streamlit_app.py
+
+
+To retrain and compare model experiments first, run this from the project folder with the venv active:
+python -m src.train --n-estimators 100 --max-depth 6 --run-name rf-small
+python -m src.train --n-estimators 300 --max-depth 10 --run-name rf-medium
+python -m src.train --n-estimators 500 --max-depth 14 --run-name rf-large
+mlflow ui --backend-store-uri sqlite:///mlflow.db
+
+http://localhost:5000
+(mlflow)
+
+
+STEPS
+
+docker compose up --build
+
+ACTUAL STEPS: 
+docker compose start
+http://localhost:8501
+http://localhost:8000/docs
+
+python -m src.train --n-estimators 100 --max-depth 6 --run-name rf-small
+python -m src.train --n-estimators 300 --max-depth 10 --run-name rf-medium
+python -m src.train --n-estimators 500 --max-depth 14 --run-name rf-large
+
+mlflow ui --backend-store-uri sqlite:///mlflow.db
+http://localhost:5000

@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Local MLflow store (sqlite) and artifacts
+mlflow.db
+mlartifacts/
+mlruns/
+
+# Runtime state
+data/predictions.db
+data/sample_telco.csv
+reports/*.html
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+# NOTE: data/*.csv and models/* are versioned with DVC (see README), not Git.
+# `dvc add` / `dvc repro` write the needed .gitignore entries automatically.

@@ -1,0 +1,23 @@
+# DVC pipeline: `dvc repro` re-trains only when the data or the code changes.
+#
+# One-time setup (see README):
+#   dvc init
+#   dvc add data/WA_Fn-UseC_-Telco-Customer-Churn.csv
+#
+# Metrics are tracked in Git, so `dvc metrics show` / `dvc metrics diff` compare model versions.
+stages:
+  train:
+    cmd: python -m src.train
+    deps:
+      - data/WA_Fn-UseC_-Telco-Customer-Churn.csv
+      - src/train.py
+      - src/data.py
+      - src/config.py
+    outs:
+      - models/churn_pipeline.joblib
+      - models/feature_importance.csv
+      - models/feature_importance_detailed.csv
+      - models/reference_data.csv
+    metrics:
+      - models/metrics.json:
+          cache: false
